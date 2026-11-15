@@ -1,0 +1,35 @@
+{
+  "name": "hari-libur",
+  "version": "0.1.0",
+  "description": "Hari libur nasional dan cuti bersama Indonesia, plus hitung hari kerja. Indonesian public holidays, joint-leave days and working-day arithmetic.",
+  "keywords": ["indonesia", "holiday", "holidays", "libur", "hari-libur", "cuti-bersama", "tanggal-merah", "working-days", "business-days", "hari-kerja"],
+  "license": "MIT",
+  "author": "FSA-G",
+  "repository": { "type": "git", "url": "git+https://github.com/FSA-G/hari-libur.git" },
+  "bugs": { "url": "https://github.com/FSA-G/hari-libur/issues" },
+  "homepage": "https://github.com/FSA-G/hari-libur#readme",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+      "require": { "types": "./dist/index.d.cts", "default": "./dist/index.cjs" }
+    }
+  },
+  "files": ["dist"],
+  "sideEffects": false,
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "devDependencies": {
+    "tsup": "^8.3.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  }
+}
