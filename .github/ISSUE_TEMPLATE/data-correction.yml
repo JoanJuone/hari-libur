@@ -1,0 +1,26 @@
+name: Koreksi data libur
+description: Tanggal salah, kurang, atau berubah / Wrong, missing or revised holiday
+labels: [data]
+body:
+  - type: input
+    id: date
+    attributes:
+      label: Tanggal
+      description: Format YYYY-MM-DD
+      placeholder: 2026-08-18
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: Yang seharusnya
+      description: Nama libur dan jenisnya (libur nasional atau cuti bersama)
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Sumber resmi
+      description: Tautan ke SKB, perubahannya, atau Keputusan Presiden
+    validations:
+      required: true
