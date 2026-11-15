@@ -1,5 +1,5 @@
 import { HOLIDAYS, SOURCES, SUPPORTED_YEARS } from './data/index'
-import { addDays, assertSupported, dayOfWeek, toKey } from './date'
+import { addDays, assertSupported, dayOfWeek, toKey, unsupportedYear } from './date'
 import type { DateInput, Holiday, HolidayType, Options } from './types'
 
 export { SOURCES, SUPPORTED_YEARS }
@@ -15,6 +15,9 @@ function supportedKey(date: DateInput): string {
 
 function resolveWeekend(options?: Options): readonly number[] {
   const weekend = options?.weekend ?? DEFAULT_WEEKEND
+  if (!Array.isArray(weekend)) {
+    throw new TypeError('hari-libur: `weekend` must be an array.')
+  }
   const days = new Set<number>()
   for (const day of weekend) {
     if (!Number.isInteger(day) || day < 0 || day > 6) {
@@ -39,12 +42,11 @@ function isOff(key: string, weekend: readonly number[], jointLeave: boolean): bo
  * Pass `{ jointLeave: false }` to leave out cuti bersama.
  */
 export function getHolidays(year: number, options?: Pick<Options, 'jointLeave'>): Holiday[] {
-  if (!SUPPORTED_YEARS.includes(year)) {
-    throw new RangeError(
-      `hari-libur: no data for ${year}. Supported years: ${SUPPORTED_YEARS.join(', ')}.`,
-    )
+  if (!Number.isInteger(year)) {
+    throw new TypeError('hari-libur: `year` must be an integer.')
   }
-  const jointLeave = options?.jointLeave ?? true
+  if (!SUPPORTED_YEARS.includes(year)) throw unsupportedYear(year)
+  const jointLeave = options?.jointLeave !== false
   const prefix = `${year}-`
   const result: Holiday[] = []
   for (const holiday of HOLIDAYS.values()) {
@@ -68,7 +70,7 @@ export function getHoliday(date: DateInput): Holiday | undefined {
 export function isHoliday(date: DateInput, options?: Pick<Options, 'jointLeave'>): boolean {
   const holiday = HOLIDAYS.get(supportedKey(date))
   if (!holiday) return false
-  return (options?.jointLeave ?? true) || holiday.type === 'national'
+  return options?.jointLeave !== false || holiday.type === 'national'
 }
 
 /** Whether `date` is neither a weekend day nor a holiday. */
@@ -88,6 +90,7 @@ export function countWorkingDays(start: DateInput, end: DateInput, options?: Opt
   const jointLeave = options?.jointLeave ?? true
   let count = 0
   for (let key = from; key <= to; key = addDays(key, 1)) {
+    assertSupported(key)
     if (!isOff(key, weekend, jointLeave)) count++
   }
   return count

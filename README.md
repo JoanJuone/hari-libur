@@ -91,6 +91,8 @@ Semua tanggal adalah tanggal kalender WIB (UTC+7).
 
 Hasilnya sama di server mana pun, apa pun zona waktunya.
 
+> **Perhatian untuk WITA, WIT, dan zona di timur WIB.** `Date` yang dibuat dari tanggal lokal, misalnya `new Date(2026, 7, 17)` atau hasil pemilih tanggal, adalah tengah malam waktu setempat. Di Makassar itu masih pukul 23.00 WIB tanggal 16, sehingga terbaca sebagai 16 Agustus. Untuk tanggal kalender, kirim string `YYYY-MM-DD`. Pakai `Date` hanya untuk menanyakan "saat ini".
+
 ### Galat
 
 | Keadaan | Galat |
@@ -99,7 +101,9 @@ Hasilnya sama di server mana pun, apa pun zona waktunya.
 | Rentang atau langkah yang keluar dari tahun yang tersedia | `RangeError` |
 | `start` setelah `end` | `RangeError` |
 | String bukan `YYYY-MM-DD`, atau tanggal yang tidak ada (`2026-02-30`) | `TypeError` |
-| `days` bukan bilangan bulat | `TypeError` |
+| `days` atau `year` bukan bilangan bulat | `TypeError` |
+| `weekend` bukan larik angka 0 sampai 6 | `TypeError` |
+| `weekend` mencakup ketujuh hari | `RangeError` |
 
 Pustaka ini sengaja melempar galat untuk tahun yang datanya belum ada. Menjawab "bukan libur" untuk tahun yang tidak diketahui akan menghasilkan hitungan yang salah tanpa terlihat.
 
@@ -165,6 +169,7 @@ Options:
 Things to know:
 
 - Dates are calendar dates in WIB (UTC+7). A `Date` object is converted to its WIB date, so results do not depend on the server's time zone.
+- East of WIB (WITA, WIT), a local-midnight `Date` such as `new Date(2026, 7, 17)` is still the 16th in WIB. Pass `YYYY-MM-DD` strings for calendar dates and keep `Date` for "now".
 - A year without data throws `RangeError` instead of reporting "not a holiday".
 - Holiday names are in Indonesian, as written in the decree.
 - The government can revise the list during the year. Revisions ship as patch releases.

@@ -21,6 +21,9 @@ export function toKey(input: DateInput): string {
   if (input instanceof Date) {
     const ms = input.getTime()
     if (Number.isNaN(ms)) throw new TypeError('hari-libur: invalid Date.')
+    const year = new Date(ms + WIB_OFFSET_MS).getUTCFullYear()
+    // Outside 0000–9999 an ISO string no longer starts with a four-digit year.
+    if (Number.isNaN(year) || year < 0 || year > 9999) throw unsupportedYear(year)
     return format(ms + WIB_OFFSET_MS)
   }
   if (typeof input !== 'string') {
@@ -32,14 +35,17 @@ export function toKey(input: DateInput): string {
   return input
 }
 
+export function unsupportedYear(year: number): RangeError {
+  const label = Number.isNaN(year) ? 'that date' : String(year)
+  return new RangeError(
+    `hari-libur: no data for ${label}. Supported years: ${SUPPORTED_YEARS.join(', ')}.`,
+  )
+}
+
 /** Throw if this package has no data for the year of `key`. */
 export function assertSupported(key: string): void {
   const year = Number(key.slice(0, 4))
-  if (!SUPPORTED_YEARS.includes(year)) {
-    throw new RangeError(
-      `hari-libur: no data for ${year}. Supported years: ${SUPPORTED_YEARS.join(', ')}.`,
-    )
-  }
+  if (!SUPPORTED_YEARS.includes(year)) throw unsupportedYear(year)
 }
 
 export function addDays(key: string, n: number): string {

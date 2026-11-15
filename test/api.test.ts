@@ -6,6 +6,8 @@ import {
   getHolidays,
   isHoliday,
   isWorkingDay,
+  SOURCES,
+  SUPPORTED_YEARS,
 } from '../src/index'
 
 describe('getHolidays', () => {
@@ -140,5 +142,34 @@ describe('addWorkingDays', () => {
 
   test('rejects an empty working week instead of looping forever', () => {
     expect(() => addWorkingDays('2026-03-17', 1, { weekend: [0, 1, 2, 3, 4, 5, 6] })).toThrow(RangeError)
+  })
+})
+
+describe('input hardening', () => {
+  test('isHoliday always returns a boolean', () => {
+    const loose = { jointLeave: 'false' } as unknown as { jointLeave: boolean }
+    expect(typeof isHoliday('2026-03-20', loose)).toBe('boolean')
+  })
+
+  test('getHolidays rejects a year that is not an integer', () => {
+    expect(() => getHolidays('2026' as unknown as number)).toThrow(TypeError)
+    expect(() => getHolidays(2026.5)).toThrow(TypeError)
+  })
+
+  test('weekend must be an array', () => {
+    const notArray = { weekend: new Set([0, 6]) } as unknown as { weekend: number[] }
+    expect(() => isWorkingDay('2026-08-15', notArray)).toThrow(TypeError)
+    expect(() => isWorkingDay('2026-08-15', { weekend: 6 as unknown as number[] })).toThrow(TypeError)
+    expect(() => isWorkingDay('2026-08-15', { weekend: [7] })).toThrow(TypeError)
+  })
+
+  test('exported constants cannot be changed by the caller', () => {
+    expect(Object.isFrozen(SUPPORTED_YEARS)).toBe(true)
+    expect(Object.isFrozen(SOURCES)).toBe(true)
+  })
+
+  test('a Date far outside the data names its real year', () => {
+    expect(() => isHoliday(new Date(Date.UTC(20260, 0, 1)))).toThrow('no data for 20260')
+    expect(() => isHoliday(new Date(8.64e15))).toThrow(/hari-libur/)
   })
 })
