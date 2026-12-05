@@ -1,7 +1,7 @@
-# hari-libur
+﻿# hari-libur
 
 [![CI](https://github.com/FSA-G/hari-libur/actions/workflows/ci.yml/badge.svg)](https://github.com/FSA-G/hari-libur/actions/workflows/ci.yml)
-[![npm](https://img.shields.io/npm/v/hari-libur.svg)](https://www.npmjs.com/package/hari-libur)
+[![npm](https://img.shields.io/npm/v/hari-libur.svg)](https://www.npmjs.com/package/@joanjuone/hari-libur)
 [![license](https://img.shields.io/npm/l/hari-libur.svg)](LICENSE)
 
 Hari libur nasional dan cuti bersama Indonesia untuk JavaScript dan TypeScript, lengkap dengan hitungan hari kerja. Tanpa dependensi.
@@ -21,7 +21,7 @@ Data yang tersedia: **2026 dan 2027**.
 ## Pasang
 
 ```bash
-npm install hari-libur
+npm install @joanjuone/hari-libur
 ```
 
 Butuh Node.js 18 atau lebih baru. Bisa dipakai lewat `import` maupun `require`.
@@ -140,7 +140,7 @@ Indonesian national holidays and joint-leave days (*cuti bersama*) for JavaScrip
 Data is transcribed from the yearly joint ministerial decree (SKB 3 Menteri). Available years: **2026 and 2027**.
 
 ```bash
-npm install hari-libur
+npm install @joanjuone/hari-libur
 ```
 
 ```ts
