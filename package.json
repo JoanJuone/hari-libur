@@ -1,6 +1,6 @@
 {
     "name":  "@joanjuone/hari-libur",
-    "version":  "0.2.0",
+    "version":  "0.2.1",
     "description":  "Hari libur nasional dan cuti bersama Indonesia, plus hitung hari kerja. Indonesian public holidays, joint-leave days and working-day arithmetic.",
     "keywords":  [
                      "indonesia",
@@ -21,9 +21,9 @@
                        "url":  "git+https://github.com/JoanJuone/hari-libur.git"
                    },
     "bugs":  {
-                 "url":  "https://github.com/FSA-G/hari-libur/issues"
+                 "url":  "https://github.com/JoanJuone/hari-libur/issues"
              },
-    "homepage":  "https://github.com/FSA-G/hari-libur#readme",
+    "homepage":  "https://github.com/JoanJuone/hari-libur#readme",
     "type":  "module",
     "main":  "./dist/index.cjs",
     "module":  "./dist/index.js",

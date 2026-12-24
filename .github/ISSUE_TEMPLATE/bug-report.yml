@@ -26,6 +26,6 @@ body:
     id: version
     attributes:
       label: Versi hari-libur dan Node.js
-      placeholder: hari-libur 0.1.0, Node 22
+      placeholder: hari-libur 0.2.1, Node 22
     validations:
       required: true

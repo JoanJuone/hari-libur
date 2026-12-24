@@ -1,4 +1,16 @@
-﻿# Changelog
+# Changelog
+
+## 0.2.1
+
+Perbaikan panduan. Kode pustaka tidak berubah.
+
+- Contoh kode di README memakai nama paket yang benar, `@joanjuone/hari-libur`.
+- Lencana, tautan isu, dan alamat `git clone` mengarah ke `JoanJuone/hari-libur`.
+- Data 2026 dan 2027 dicocokkan ulang dengan daftar resmi di situs Setneg pada 24 Desember 2026; tidak ada tanggal yang berubah.
+
+## 0.2.0
+
+- Paket diterbitkan sebagai `@joanjuone/hari-libur`. Fungsi dan hasilnya sama dengan 0.1.0.
 
 ## 0.1.0
 

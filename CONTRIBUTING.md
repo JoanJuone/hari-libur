@@ -5,7 +5,7 @@ Terima kasih sudah mau membantu. Perbaikan data, laporan galat, dan usulan fitur
 ## Menyiapkan
 
 ```bash
-git clone https://github.com/FSA-G/hari-libur.git
+git clone https://github.com/JoanJuone/hari-libur.git
 cd hari-libur
 npm install
 npm test

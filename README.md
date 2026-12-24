@@ -1,8 +1,8 @@
-﻿# hari-libur
+# hari-libur
 
-[![CI](https://github.com/FSA-G/hari-libur/actions/workflows/ci.yml/badge.svg)](https://github.com/FSA-G/hari-libur/actions/workflows/ci.yml)
-[![npm](https://img.shields.io/npm/v/hari-libur.svg)](https://www.npmjs.com/package/@joanjuone/hari-libur)
-[![license](https://img.shields.io/npm/l/hari-libur.svg)](LICENSE)
+[![CI](https://github.com/JoanJuone/hari-libur/actions/workflows/ci.yml/badge.svg)](https://github.com/JoanJuone/hari-libur/actions/workflows/ci.yml)
+[![npm](https://img.shields.io/npm/v/@joanjuone/hari-libur.svg)](https://www.npmjs.com/package/@joanjuone/hari-libur)
+[![license](https://img.shields.io/npm/l/@joanjuone/hari-libur.svg)](LICENSE)
 
 Hari libur nasional dan cuti bersama Indonesia untuk JavaScript dan TypeScript, lengkap dengan hitungan hari kerja. Tanpa dependensi.
 
@@ -36,7 +36,7 @@ import {
   isWorkingDay,
   countWorkingDays,
   addWorkingDays,
-} from 'hari-libur'
+} from '@joanjuone/hari-libur'
 
 isHoliday('2026-08-17') // true
 getHoliday('2026-08-17')
@@ -121,7 +121,7 @@ Catatan:
 - Isra Mikraj tercantum dua kali pada 2027 (5 Januari dan 26 Desember) karena tahun Hijriah lebih pendek daripada tahun Masehi.
 - Libur daerah dan libur pemilu tidak termasuk.
 
-Menemukan tanggal yang salah? [Buka isu](https://github.com/FSA-G/hari-libur/issues/new/choose) dengan tautan ke sumber resminya.
+Menemukan tanggal yang salah? [Buka isu](https://github.com/JoanJuone/hari-libur/issues/new/choose) dengan tautan ke sumber resminya.
 
 ## Ikut mengembangkan
 
@@ -144,7 +144,7 @@ npm install @joanjuone/hari-libur
 ```
 
 ```ts
-import { isHoliday, isWorkingDay, countWorkingDays, addWorkingDays } from 'hari-libur'
+import { isHoliday, isWorkingDay, countWorkingDays, addWorkingDays } from '@joanjuone/hari-libur'
 
 isHoliday('2026-08-17') // true, Independence Day
 isWorkingDay('2026-08-15') // false, Saturday
